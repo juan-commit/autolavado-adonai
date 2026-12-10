@@ -104,15 +104,39 @@ p { line-height: 1.65; }
 }
 .intro {
   grid-template-columns: minmax(0, .94fr) minmax(0, 1.16fr);
-  min-height: min(740px, 87svh);
+  min-height: min(760px, calc(100svh - 80px));
   gap: clamp(1.8rem, 4vw, 4.25rem);
-  padding-block: clamp(3rem, 7vw, 6rem);
+  padding-block: clamp(2.75rem, 5.5vw, 5.25rem);
   background: transparent;
 }
 .intro h1 { font-size: clamp(2.8rem, 6.4vw, 6.6rem); line-height: .97; font-weight: 760; letter-spacing: -.055em; }
 .intro h1 em { display: block; color: var(--gold); }
 .intro .lead { max-width: 36ch; margin-block: 1.45rem 1.9rem; color: #b8c6d8; }
-.intro .actions { column-gap: 1.35rem; row-gap: .65rem; }
+.intro .actions { gap: .75rem; }
+.intro .hero-primary,
+.intro .hero-secondary { padding: .9rem 1.25rem; }
+.intro .hero-primary:hover { transform: translateY(-2px); }
+.intro .hero-secondary { border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .035); }
+.intro .hero-secondary:hover { background: var(--raised); border-color: var(--active-line); }
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: #b8c6d8;
+  font-size: .81rem;
+  line-height: 1.35;
+}
+.hero-facts li { display: inline-flex; align-items: center; gap: .45rem; }
+.hero-facts li::before {
+  content: "";
+  width: .3rem;
+  height: .3rem;
+  border-radius: 50%;
+  background: var(--cyan);
+}
 .kicker { color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .16em; }
 .kicker span { width: .42rem; height: .42rem; background: var(--cyan); }
 .hero-media {
@@ -124,13 +148,28 @@ p { line-height: 1.65; }
   background: var(--surface);
   box-shadow: var(--shadow);
 }
-.hero-media .shot { object-position: center; transition: opacity .85s ease; }
-.hero-media .media-bottom {
-  padding: 2.75rem 1rem .95rem;
-  background: linear-gradient(transparent, rgba(9, 13, 20, .96));
-  color: var(--ink);
-  font-size: .76rem;
-  font-weight: 500;
+.hero-gallery { margin: 0; }
+.hero-media { border-radius: 16px; overflow: hidden; }
+.hero-media .shot {
+  inset: 0;
+  border-radius: inherit;
+  object-position: center;
+  transition: opacity .85s ease;
+}
+.hero-media::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 44%, transparent 54%, rgba(9, 13, 20, .36) 100%);
+}
+.hero-caption {
+  min-height: 1.15rem;
+  margin-top: .6rem;
+  color: var(--muted);
+  font-size: .75rem;
+  text-align: end;
 }
 
 .booking, .process, .site-footer { background: var(--surface); }
@@ -170,20 +209,70 @@ p { line-height: 1.65; }
 }
 .card { border: 1px solid var(--line); transition: background-color .22s, border-color .22s, transform .22s; }
 .card:hover { background: var(--raised); border-color: var(--active-line); box-shadow: var(--shadow); transform: translateY(-2px); }
-.service-card { flex-direction: column; padding: 0; overflow: hidden; }
-.service-card img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
-.service-card > div, .combo-card > div { padding: clamp(1.1rem, 3.2vw, 2rem); }
-#combos .combo-card > img {
+/* Tarjetas de servicios y paquetes con imagen de borde a borde. */
+#servicios, #combos {
+  width: min(920px, calc(100% - clamp(2rem, 7.5vw, 8rem)));
+}
+.service-card, .combo-grid .combo-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  min-height: 234px;
+  padding: 0;
+  aspect-ratio: 16 / 9;
+}
+.combo-grid .combo-card {
+  min-height: 264px;
+}
+.service-card > img, #combos .combo-card > img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   object-fit: cover;
-  border-bottom: 1px solid var(--line);
 }
-.combo-card > div { flex: 1; }
-.combo-card p { margin-bottom: 1.35rem; }
-.combo-card .outline { margin-top: auto; }
+.service-card::before, .combo-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(9, 13, 20, .06) 20%, rgba(9, 13, 20, .72) 52%, rgba(9, 13, 20, .96) 100%);
+}
+.service-card > div, .combo-card > div {
+  flex: 0 0 auto;
+  padding: clamp(.9rem, 2vw, 1.25rem);
+}
+.service-card h3, .combo-card h3 {
+  font-size: clamp(1.22rem, 2.5vw, 1.55rem);
+}
+.service-card p, .combo-card p {
+  max-width: 42ch;
+  color: #e2e8f0;
+  font-size: .9rem;
+  line-height: 1.45;
+  margin: .35rem 0 0;
+}
+.combo-card .outline {
+  margin-top: .75rem;
+  background: rgba(9, 13, 20, .78);
+  border-color: rgba(255, 255, 255, .27);
+  padding: .5rem .8rem;
+  font-size: .85rem;
+}
+.combo-card .outline:hover {
+  border-color: var(--gold);
+  color: var(--gold-hover);
+  background: var(--page);
+}
+@media (max-width: 740px) {
+  .service-set, .combo-grid { max-width: 440px; margin-inline: auto; }
+}
 
 .reservation-wrap { border-block: 1px solid var(--line); }
 .booking-card { padding: clamp(1.05rem, 3.4vw, 2.5rem); border: 1px solid var(--line); }
@@ -259,7 +348,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-media .shot, .button, .outline, .contact-icon, .card { transition: none; }
-  .card:hover, .button:hover, .button:active, .outline:active { transform: none; }
+  .card:hover, .button:hover, .button:active, .outline:active, .intro .hero-primary:hover { transform: none; }
 }
 
 

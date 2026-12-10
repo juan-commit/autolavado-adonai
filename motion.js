@@ -1,5 +1,5 @@
 const frames = [...document.querySelectorAll('.shot')];
-const frameLabels = ['Vista del autolavado', 'Enjuague a presión · Imagen ilustrativa', 'Limpieza interior · Imagen ilustrativa'];
+const frameLabels = ['Vista del autolavado', 'Fotografía ilustrativa', 'Fotografía ilustrativa'];
 const hero = document.querySelector('.intro');
 const label = document.querySelector('#frame-label');
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
