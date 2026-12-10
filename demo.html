@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es-NI">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administración | Autolavado Adonai</title><link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=Outfit:wght@500..800&amp;display=swap">
+<link rel="stylesheet" href="pulso.css">
+<link rel="stylesheet" href="moderno.css">
+<link rel="stylesheet" href="reservas.css">
+<link rel="stylesheet" href="marca-moderna.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header"><nav class="wrap nav" aria-label="Navegación">
+  <a href="./" class="wordmark"><img src="assets/logo-adonai-editorial.webp" width="789" height="195" alt="Autolavado Adonai"></a>
+  <div class="actions"><a href="./#reserva">Reservar</a><a class="outline" href="#agenda">Agenda</a></div>
+</nav></header>
+<main id="contenido" class="wrap section">
+  <div class="client-grid admin-grid">
+    <section id="agenda">
+      <form id="enter" class="admin-login" aria-labelledby="login-title" aria-describedby="login-intro">
+        <div class="admin-login-heading">
+          <h1 id="login-title">Acceso a la agenda</h1>
+          <p id="login-intro">Autolavado Adonai</p>
+        </div>
+        <div class="field">
+          <label for="admin-user">Usuario</label>
+          <input id="admin-user" name="user" autocomplete="username" autocapitalize="none" required>
+        </div>
+        <div class="field">
+          <label for="admin-password">Contraseña</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="admin-login-actions">
+          <button id="admin-submit" class="button" type="submit">Ingresar</button>
+          <button id="admin-fill" class="outline" type="button">Autorrellenar</button>
+        </div>
+        <p id="login-status" role="status"></p>
+        <a class="outline admin-home" href="./">Volver al inicio</a>
+      </form>
+      <div id="admin" hidden>
+        <h1 class="panel-title">Agenda de Autolavado Adonai</h1>
+        <p class="muted">Agenda interna de este navegador. Las solicitudes enviadas por WhatsApp se gestionan en el chat de Adonai.</p>
+        <div class="booking-card">
+        <div class="panel-toolbar"><p>Sesión administrativa</p><div class="actions"><a class="outline" href="./">Volver al inicio</a><button id="exit" class="outline" type="button">Salir</button></div></div>
+        <details class="intake">
+  <summary>Registrar solicitud recibida</summary>
+  <form id="admin-intake">
+    <div class="field"><label for="intake-package">Paquete</label><select id="intake-package" name="package" required><option value="">Elige un paquete</option><option value="exterior">Lavado exterior</option><option value="interior">Limpieza interior</option></select></div>
+    <div class="form-grid">
+      <div class="field"><label for="intake-date">Fecha preferida</label><input id="intake-date" type="date" name="date" required></div>
+      <div class="field"><label for="intake-time">Hora preferida (Masaya)</label><input id="intake-time" type="time" name="time" required></div>
+      <div class="field"><label for="intake-name">Nombre</label><input id="intake-name" name="name" required maxlength="70"></div>
+      <div class="field"><label for="intake-plate">Placa</label><input id="intake-plate" name="plate" required maxlength="16"></div>
+    </div>
+    <div class="field"><label for="intake-phone">Teléfono (opcional)</label><input id="intake-phone" name="phone" type="tel" maxlength="20"></div>
+    <label class="consent" for="intake-consent"><input id="intake-consent" type="checkbox" name="consent">El cliente autorizó recordatorios de retorno</label>
+    <button class="button" type="submit">Registrar solicitud</button>
+    <p id="intake-status" role="status"></p>
+  </form>
+</details>
+        <ul class="demo-list" id="appointments"></ul>
+          <p id="agenda-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="follow-up" class="client-grid follow-up" hidden>
+    <section class="booking-card" id="historial">
+      <h2>Historial de visitas</h2>
+      <form id="search"><div class="field"><label for="admin-query">Placa o teléfono</label><input id="admin-query" name="query" required></div><button class="outline" type="submit">Buscar historial</button></form>
+      <p id="search-status" role="status"></p>
+      <ul id="history-results" class="demo-list"></ul>
+    </section>
+    <section class="booking-card" id="retorno">
+      <h2>Campaña de retorno</h2>
+      <p>Clientes con permiso de seguimiento, al menos 30 días desde su última visita y sin una cita activa.</p>
+      <ul class="demo-list" id="campaign"></ul>
+    </section>
+  </div>
+  <dialog id="preview" class="booking-card" aria-labelledby="preview-title">
+    <h2 id="preview-title"></h2>
+    <p id="preview-recipient"></p>
+    <div class="reminder-box"><pre id="message"></pre></div>
+    <p><a id="local-return" class="text-link" hidden>Abrir enlace de reserva</a></p>
+    <p>Revisa el mensaje antes de enviarlo desde WhatsApp.</p>
+    <div class="actions">
+      <a id="open-whatsapp" class="button whatsapp" target="_blank" rel="noopener noreferrer"><img src="assets/whatsapp.svg" alt="" width="20" height="20"> Abrir WhatsApp</a>
+      <form method="dialog"><button class="outline" type="submit">Cerrar</button></form>
+    </div>
+  </dialog>
+</main>
+<script defer src="contact.js"></script><script defer src="demo.js"></script>
+</body>
+</html>
+
+
+
+
